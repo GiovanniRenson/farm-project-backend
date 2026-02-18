@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: management-service
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+rsa:
+  public-key: classpath:certs/public.pem
+  private-key: classpath:certs/private.pem
+server:
+  port: 8081

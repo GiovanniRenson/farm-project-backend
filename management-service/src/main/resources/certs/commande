@@ -1,0 +1,12 @@
+pour generer la paire de key on utilise la commande
+# Keypair
+> openssl genrsa -out keypair.pem 2048
+
+pour generer la cle prive on utilise la commande
+# Public Key
+> openssl rsa -in keypair.pem -pubout -out public.pem
+
+pour generer egalement la cle prive nous avons besoin de
+# Private Key
+> openssl pkcs8 -topk8 -inform PEM -nocrypt -in keypair.pem -out private.pem
+
