@@ -1,13 +1,44 @@
 spring:
   application:
     name: management-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/management-db
+    username: postgres
+    password: renson
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
   cloud:
     config:
       enabled: false
     discovery:
       enabled: false
+
+server:
+  port: 8081
+
 rsa:
   public-key: classpath:certs/public.pem
   private-key: classpath:certs/private.pem
-server:
-  port: 8081
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    agri.tech.accessmanagementservice: DEBUG
